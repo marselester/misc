@@ -1,8 +1,8 @@
 .{
     .name = .mylib,
-    .version = "0.0.0",
+    .version = "0.1.0",
     .fingerprint = 0xe7f949297b78b184,
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{},
     .paths = .{
         "build.zig",
