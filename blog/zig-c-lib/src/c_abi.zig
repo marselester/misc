@@ -1,6 +1,6 @@
 const std = @import("std");
 
-const toydb = @import("toydb.zig");
+const toydb = @import("toydb");
 
 const allocator = std.heap.c_allocator;
 var threaded: std.Io.Threaded = .init_single_threaded;
