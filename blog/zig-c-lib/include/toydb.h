@@ -1,3 +1,6 @@
+#ifndef TOYDB_H
+#define TOYDB_H
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -39,4 +42,6 @@ toydb_status_t toydb_lookup_i64(const toydb_t* db, int64_t* out);
 
 #ifdef __cplusplus
 }
+#endif
+
 #endif
