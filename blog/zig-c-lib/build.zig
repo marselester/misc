@@ -12,13 +12,13 @@ pub fn build(b: *std.Build) void {
     ) orelse .static;
     const version = std.SemanticVersion.parse(zon.version) catch unreachable;
 
-    const mod = b.addModule("mylib", .{
-        .root_source_file = b.path("src/mylib.zig"),
+    const zig_mod = b.addModule("toydb", .{
+        .root_source_file = b.path("src/toydb.zig"),
         .target = target,
         .optimize = optimize,
     });
 
-    const c_abi = b.createModule(.{
+    const c_abi_mod = b.createModule(.{
         .root_source_file = b.path("src/c_abi.zig"),
         .target = target,
         .optimize = optimize,
@@ -29,23 +29,23 @@ pub fn build(b: *std.Build) void {
         .pic = true,
     });
 
-    const mylib = b.addLibrary(.{
-        .name = "mylib",
-        .root_module = c_abi,
+    const c_abi_lib = b.addLibrary(.{
+        .name = "toydb",
+        .root_module = c_abi_mod,
         .linkage = linkage,
         .version = version,
     });
-    mylib.installHeader(b.path("include/mylib.h"), "mylib.h");
-    b.installArtifact(mylib);
+    c_abi_lib.installHeader(b.path("include/toydb.h"), "toydb.h");
+    b.installArtifact(c_abi_lib);
 
-    const mod_tests = b.addTest(.{
-        .root_module = mod,
+    const zig_tests = b.addTest(.{
+        .root_module = zig_mod,
     });
 
-    const run_mod_tests = b.addRunArtifact(mod_tests);
+    const run_zig_tests = b.addRunArtifact(zig_tests);
 
     const test_step = b.step("test", "Run tests");
-    test_step.dependOn(&run_mod_tests.step);
+    test_step.dependOn(&run_zig_tests.step);
 
     const examples = [_]struct {
         file: []const u8,
@@ -55,9 +55,9 @@ pub fn build(b: *std.Build) void {
     };
 
     {
-        for (examples) |ex| {
+        for (examples) |example| {
             const exe = b.addExecutable(.{
-                .name = ex.name,
+                .name = example.name,
                 .root_module = b.createModule(.{
                     .target = target,
                     .optimize = optimize,
@@ -65,14 +65,14 @@ pub fn build(b: *std.Build) void {
                 }),
             });
             exe.root_module.addCSourceFile(.{
-                .file = b.path(ex.file),
+                .file = b.path(example.file),
                 .flags = &.{ "-Wall", "-Wextra", "-Werror" },
             });
-            exe.root_module.linkLibrary(mylib);
+            exe.root_module.linkLibrary(c_abi_lib);
             b.installArtifact(exe);
 
             const run_cmd = b.addRunArtifact(exe);
-            const run_step = b.step(ex.name, ex.file);
+            const run_step = b.step(example.name, example.file);
             run_step.dependOn(&run_cmd.step);
         }
     }

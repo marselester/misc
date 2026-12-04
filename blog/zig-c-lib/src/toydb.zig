@@ -68,8 +68,8 @@ test "lookup string" {
     );
     defer db.close();
 
-    const gotString = try db.lookup([]const u8);
-    try std.testing.expectEqualStrings("test\n", gotString);
+    const got_string = try db.lookup([]const u8);
+    try std.testing.expectEqualStrings("test\n", got_string);
 }
 
 test "lookup integer" {
@@ -92,8 +92,8 @@ test "lookup integer" {
     };
 
     inline for (tests) |tc| {
-        const gotInteger = try db.lookup(tc.T);
-        try std.testing.expectEqual(tc.want, gotInteger);
+        const got_integer = try db.lookup(tc.T);
+        try std.testing.expectEqual(tc.want, got_integer);
     }
 }
 

@@ -1,7 +1,7 @@
 .{
-    .name = .mylib,
+    .name = .toydb,
     .version = "0.1.0",
-    .fingerprint = 0xe7f949297b78b184,
+    .fingerprint = 0x5038ab4f72fb490c,
     .minimum_zig_version = "0.17.1",
     .dependencies = .{},
     .paths = .{
